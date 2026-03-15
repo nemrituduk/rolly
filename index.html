@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Rolly">
+<meta name="theme-color" content="#0f0f10">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Rolly</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAmjElEQVR4nO2dd3wUVdfH77TdzfbNJmAgjRJCl0BAJQhShaCCYgMVlG6QpiKvJA/4wAsE9UF8pIuCPKIiRQJICRCaKIaE0KT3NEiym2R7mfL+ccy8+6QRWJKZhPl+/Pjhs5mdvTPzm3PPPffcczGdTo8kJB4UXOgGSNRvJAFJ+IUkIAm/kAQk4ReSgCT8QhKQhF9IApLwC0lAEn4hCUjCLyQBSfiFJCAJv5AEJOEXkoAk/EISkIRfSAKS8AtJQBJ+IQlIwi8kAUn4hSQgCb+QBCThF5KAJPyCFLoB9w3mg9BteWhwPgjdlvuj3ggIwzCCIDiOo2na7XZ7PB6OY4Vu1EMDw3CZTEZRlEwmwzCMYZj6oqR6ICAcxzEMc7lcDocdw3CDwdC8efPo6GiNRtOuXTuKIjkO1UdjBM3Ozc0rKCiw2WxXr17Nz8+/c+cOyzJKpUqhUHAcx7Jif0lELSCwOhaLxev1tmjRYsCA/n369OnUKSYyMpIkCaFb9/DJz89PT0/fs2fPvn37r127RpKkVqsVuYww0a5MJUnS6XQ6HPYePZ6eNClhwIABgYGB/F8ZhkEI1Rc7Xz3gzBHE/78SZrM5NTV11arVhw8flslkarWapmnhGlgdYhQQjuMIoeJic/PmLRITZ40cOZIkSVQmmobnQfPwxoYX0w8//JCcvOjs2TOBgUZxmiLRCYggCLfb7Xa7Jk6cOHv27ODgYIQQwzDgCQndujoCtAKXbLfbZ81KXLp0aUBAgFwuh7dIPIhLQCRJ2mw2g8Hw9dern3vuOYQQTdNgfh5N+MvfuHHjtGnTiotLxNadiUhAJElardYmTZqkpGzr2LGj1+slSfLRsTpVwXEcwzAkSZ45c2bIkKF5eXkajUY8GhKLgAiCsNvt4eHhu3fvatGixSNueCri9Xopirp27dqgQfG3b99WqVQi6ctEISAInSkU8r1798bExEjqqRS4LVlZp559doDL5SZJUgw+tSjmwnAct1qtK1eujImJgZ5L6BaJEZIkvV5vTEynlStX2WxWkXTuwguIIIiSkpIRI0a89NJLNE1TFCV0i8QLRVFer/ell16cNOk9s9kkhjdN4C4MwzAYr2ZlnYyIiOA4DoJAElUBE65Wq/WJJ57Mzs6Wy+XCdmQCPy2CICyW0g8+eD8yMhKCPcK2R/zAK6fT6d5/f7rDYRf8jglpgTAMo2naYNBnZmYGBQVJ5qeGwASO0+mMiYnJycmVyWQCTukI+cAIgrDZrOPGjQ8ODpbMT82BQatSqXzjjTcdDrvvJFrdI+Qzo2lao9G+/PIwyfbcL3C7XnnlZY1GK2xQUbDHhuO40+mMjo6OiopCZXdEoobgOM5xXFRUVHR0tNPpFPDuCSkgr9cTFxdHkqRIgqr1C5jfiIuL83o9j6KAIP03Li4OlSXESNwXcNPi4uI4Tsi8KCEFRJKk0WgUqgENA6PRSJLkIycgGEfodLqoqJZIskAPBNy0qKiWOp2OYRih7qHkukr4hSQgCb+QBCThF5KAJPxCEpCEX0gCkvALSUASfiEJSMIvJAFJ+IUkIAm/kAQk4ReSgCT8QhKQhF8Iv7CojmFZlmVZmLuGVNqHlY0FJTXgnLD45iGeXLQ8QgKq6qHCwjQ/Tw4nqZjfzjCMsEnvtc2jIiCO46As1alTpw4cOJCRkUnTdM+eTw8aNKhly5Z+agi+TtP0li1bfv/9j+zsbIPBEBvbJT4+PiIi4qEIVLQ8EgIC9RQVFX3wwQebNm12Oh0YhiOENm/epFZrPv7441mzPoZ+7QHSskAfR44cmT59+smTJxFCOE6wLPvtt98EBwfPmzdvwoQJDdgONXwBcRzHshxNe0aNenvXrl8DA41KpRJyQGFlY2LiLIvFkpy8kPeNak7ZuuyswYOfc7lcQUHBfK1nHMddLvfEiRMxDBs/fnxD1VCDNa08LMsSBL5q1apdu35t1KgxwzA0TTMMA//AMMxoDFq0KHnXrl04jj/A+hCO42bPnm232w0Gg9fr5U8OFX3Uas3cufMKCwtxHBdDNZaHTgMXEMdxULpqxYqVSqXK6/VWPIDjOIIgV61afb+p6bCa9s8//0xN3WcwGDweT8UDFApFbm7OunXrYE27XxcjShq+gBBC+fl37ty5Q1FUpRJhWVYmk12+fNntdkMx/Ps6+V9//eXxuKvq+ziOxTDs7NlzqIGuHWjgAgJq8uQeeGUMbE5Q/TFyufzBTi5+GriAIKbXpElIaGhoVXaCIAiXy9W1a1cooltzOwGD886dOysUASxbuf4wDOc4rmvXWNRQyqKXo4ELCCHEsmxAQMDkyZOdTmfF8mfg2+I4NmHC+PvtYsDpbtu2bXx8fHGxqaKZIUnSbrc3a9Z82LBh4I35dSWipOELiCAIlmVHj35n8ODBBQV3MQwjyyAIwuPxFBebFy5c2KNHD5Zl7/cZg+a++GJxTExMQcFdHMfhxHB+u93udDoXL/6X0Wh8gBhBvaDhCwiVbdry/fffT548BSHOZCqC/0pKSgIDA9esWTNjxowHK1AEXWRYWFhqauqIEW+4XC6TqchkMplMRWazuWXLlvv2pQ4dOvQBpFlfEKZCGYxpKYrKyjoZFhZWB8F+CEYjhK5cuXLkyJGbN2+SJNWpU6eePZ82GAwPZSoDIZSenp6enn7t2jWjMSgmplPfvn0VCkUtXR2cNjs7Oyams9frBSk/9F+5Jw0/Eg1gGAaz5VFRUVCRiMf/GDE//d6tW7du3br5/qlhT4ShR0dAqKwjg3QO/pNKp9Af7ORgVlmWRQhDiIOTN2z1oEdKQEBVDxV2mSQI4r5c3XLfehQUU45HTkCV4jvG5r2le9KAXeOa82i9LpUCijl06NDSpUtherUmU6o0TeM4fuBA2ueff37nzh3UQOOE9+RRt0Cgntzc3JdffsVkKtq9e89PP/2k0ahpmq6qO4NoNUmSO3bsGDHiDZvNarFY5s6dC0UL6/4ShEWyQIjjOKVS2ahRo4AA5f79+3v3fiYjIwO2KiuX+wGWCYS1cOHC4cOHy2QygiBjYjqjBjpXek8edQHB8N5gMGzY8L3RaMRx/MKFiwMHDvr888+LiooIgoCANf8PlmUPHTrUp0+fxMQkuVxhNpvmzp374otDG2q+2D15VAKJ1QMNuHTp8muvvXr69BmVSuV2u0NDQwcOfDY6OrpNmzYQsjt79mxGRkZWVhbDQCCAmzlz5ieffPLA6bD+t1nwQKIkoL8BE+JwOObMmfP99xvu3r3LJyhSFAU58+D9QDypa9fYBQsW9OrVS6jGSwISl4CQT9Q4Jydn/fr1KSnbL1++7HK5ID+VJEmFQvHYY4/FxsYOH/76888/D06SUD2XJCDRCQiVLQ4ETTAMc/HixaKiouLikhs3rkdERISGhkVHt9LpdHAww7AEIVizRSKgR27YWT3QPfEbJbdr167iMfxYTED1iAdJQJUAYR6uDOQTnn5Yc2d+Ip6gpSSgKqn7gVXNEU/bJCNczwDbk52dXVJSgkRgiiQB1TMgF2Xjxp9h2kRwOyQJqD7h9XoJgli5ciVJkmq1WujmICT5QPUIWCt94sSJefP+NzMzo+ZpJ7WKZIHqASzL0jRDUVRGRkbfvn3ffffdxx57TNitUnkkAYkXCEdB4hFJEhs2bOjdu094eMTMmR+JJ3VEEpDwQLSJLYNPHYGoJkmSly5dfvPNN9988025XL558yaYm6tYy0EQRKHiRxOQC59GXdGhYRjm999/37Jly6ZNm/PyciMiIn/5ZWvr1q05jjt+/E+GoXv06CH4fsWSgAQAhuK8dGCyNi8vD8Mwu91+/fr127ezz507d+bM6aysUy6XEyE0aNCgL7/8MioqyuPxUBQ1Z86cpKREgS8DISQJqO5hWQbHCYRQVlbWli1bzp8/f/t2tsfjyc3NhYpppaUl/MEajTYurvuYMWNef/11DMM8Ho9MJlu7dt2+famff/6ZYNfggySgOoVlWRwnMjIyPvvs89TUvRBNBmQyOUIIw7CmTZsGBzdq3rx5584xAwcO7NKlCxxA07RMJsvLy5s1a5ZcrihLahMYSUB1BJ8o8uWX/05MTLTbbRiGP/54p6eeeqpDhw56va5lyygMQxzHhYaGGo1Gn1ofHMPw6S5cQkJCYWFhQECA4JMYgCSgOgIG3omJSQsWzCcIsmPHx2fO/Gjo0KFKpbLS431dbIIgaJomSXLJkiUpKSlBQcF2u72O218VkoDqAlDP119/vWDBfIqSPfvss//5z3q9Xo/K1rYin1EYGBvfRa6gnt9++y0xMUmvNwg+8vJFElCtA4bkwoUL//M/H5Mk1aNHjy1btshkFCw9u2d2EcuyJElmZ2ePGPEGQpzYqr1KgcRaByatVq1aaTabtFrt8uXLZDIKbNI9J7Ng8w2r1frqq6/l5+cHBCh58yOSJGBRNKIBA6vuS0tLd+zYiRB68803W7duDbanJt9FCBEEMX78hOPH/9Dr9TTt5f8E8SHBkQRUu0B3k55+IicnVyaTvfDCCzWcRYeJMBzHp02b9tNPPxmNQV6vFyEM/V0V1Hnu3DkkJZQJfv21DVzg8ePHPR53cHCjNm1aQ92ge34L+rj58+d/+eWXRqPRd+6dZVm5XNGmTRv0iCeUQe66gA2oA+AB3759GyEUGhraqFGjmrwzoJ7Zs+ckJSUZjUHlMjdg0yqlUoVEkBwtjIDgFjgcjry8fEEaUGeAsblx4wZCKCIiHFbXV/PIOY6DQfvy5SvmzZsbGGisOGjnOA4W6iOE3G73fdW2fugIZoFAQHBnG2pHBu5OaWlpdnY2Qqh58xZQy6Ga42HQ/umnn06aNCkw0AijMN9jYEascePGkZERCKErV66UlJTc1w4NDxfBBIRhGELcpUuXUMMVEHjQFy5cyMnJIUmyXP3NigfDkG3WrMSZM2dC7diKdwYygaKioiAn+q+/zsN2HLV3FdUjmAsCe+RkZmYi0YQ0HjqQKXbkyFGHw960aegTT3RDCFU6gOfX2CckTFqxYrnRaGSYStSDEMIwjGHowYMH84WFcVww84MEtEAMw6hUqkOHDl2/fr3BboWE4xiG7d27FyHUpk3rkJCQSsfwEBbKycnt33/AihUrjMYgmmaqUo/X6w0MND7//HMcxxUUFBw/flypVAp494R89SmKKikpTklJaZACgijO0aNHjx8/jmE4X83D9xh+uJ6ent6/f//9+/cFBZUfc/lCEITFUjp8+Ovh4eEYhm3bti03N0culwtogYSpzvH3b2OYx+MJDQ09cSJdrVYLPiJ9uECvNGDAswcO7G/SpOmpU1lGo9HXAvHd1vfffz9+/ASO41QqVTXqgddMJpOdPJnZtGlThmHi4nqcPn1apVI9ohaI47iAgIDLly8tX778wbabFC3QK23atOnw4cMsy06alGA0GvnxNozVCYIwm4vHjRs3atTbFEUplcrqV+qQJGmxlE6ZMjksLAzH8Z9+2njiRLpGoxHWeAtpgZBPoaBjx36Ljo5uGJUG4Spu3br19NM9s7Oze/fuvWfPbpg69a1Jdfjw4enTp2dlZVU6XC8HRVFms7lv377bt6fI5fLc3NynnupeUlJMkpVvw1hnCD+VQZJkaWnpmDFj4QWt70N60IfX6x016u3s7NuNGjVavXqVTCbz/avH4/n4448HDHj2/PkLRmMQnxJUFRRFFRUVxsR02rp1C2yQOHHiu7m5uTKZkN4PIPz4mWEYnU73++/H3ntvss92E/US6Jjsdvtrr71++PChpk1DU1K2tWzZkqZp8H4Igjh48FDPnr2Sk5NVKtU9uy2CIHAcLyoqfOqpp7Zt26ZSqXAcT05e9OuvOwMDA8XQ6QsvIIQQTdOBgcaVK1d8+OEMqMJc7zQECwJJkszNzY2PH/zLL1tjYjrv3r37ySef9Hg8MPOQl5eXkJAwcODArKwsozGo+lcF9q6z2WwWi2Xq1GlpaWmhoaEYhn366adJSYkGQ6BIljYL7AP5AnkzQ4cO+e679SqVsppa8aLCd2D188+bRo0aRdP0nDmzp06dqtFo4PPCwsJly5atWrX67t07er2h4ngezoCVQdO0w+Hwej2xsV0XLlzQr18/OOzjj2clJy80GAL50mmCIyIBIYRIkjSZip555pnVq1fDrl4QTRG5jGiaPnLkyFdfLT116tSwYcPGjx/XqlUr+FNpael3361fvHjx7du3NRqNXC6vaDlgUAbn8Xg8LMvo9YZOnR4fMWLEG2+8AVn3BQWFM2bMWL/+u5p43HWJuASE/h6sWrRa7UcffTR16hRY3QLvq9iUBE/x5s2b27dvdzgczZu3GDp0CDSYpunz58//+OOP3323Pj8/D8NwhUJRqbMMwwjYVDU4OLhFixZdu8Y+99xzHTp04I/5+edNSUlJV65crpjaITiiExBCCEYxVqulU6eYxMRZzz33nEKhgD/BfLV43j+EkMvlwnEc7ATLsh6PBxZUZGZm5uXlaTQahSKAZascZ7EsJ5fLmjdvznGcXq8PCAjg/+R2u379ddfKlavS0tJkMtk9PW5BEKOAUFm5XavVyjBMmzZt+vfvN2zYsLZt2xoMBqGbVusUFRVduHBh797U1NTUzMxMDMN0Oh28OUI3rRJEKiAA+iyHw+FyOeVyRZMmTZo3b96sWWS7du1lsvI7wIsNlmVrbighueXixYs3b946f/58fn6ey+WSyxUqlQqV9eDiRNQCAqBHYFnW7XZ7PB5+ZUKDhCBIuVwuk8nKbe8qWuqBgHhgiNtQk4cAETp51VOfctr5Sl5CN0Ti/2nIb7NEHSAJSMIvJAFJ+IUkIAm/qE9OtKiAUCcqy2uu5kiSJBDC7nlYPUVgAdV8bktUI1vI5nY47AghkqSqyiuF/DiTyYwQhxCm1+tFdRUPBcEExMcGa3Jw2a7bOMchwcMkOI47nc6wsLCxY8fI5Yq0tAO7d+9Rq9XlNAQ5GxiGTZs2NTIy8vr1G6tXr/apfNhAECaQiOO43W4PCAho0qRJTdRgtVrNZrPT6cAwXKVSyeXye6aB1h4wf3748KH27dvDJ7169Tp+/M9yqyNgCc6yZcvHjx8HnyQmJiUnJ+v1+obUlwlggXAcdzjs3bp1W7ZsaVRUVPWreUAlxcXFeXl5p0+fTktLO3jwUF5erk6nF6TYG2S9DRw4sH379h6Ph2VZhUIxZMiQI0eOlOvIGIZRKAL69u3DMIzH45HL5f3790tOTq7jBtc2dS0gMOwKRcC6dWtbtGhRw2+FhISEhIR06dJl9OjROTk5y5cvX7p0mcvlUqlUdf82cxwnk8nADkF/yjBVZlk4nU7of6Hjq8t21g0CDONZllWr1Xq9HiYLfbMzq+qV4CX2er0Mw4SGhi5YsODw4cNt27YtLS0VZBmQbxorhmFQOKxSfGfuGuQsnjBONKSgw1bn8CRMJhNBEHq93mQyu90u313QGzduzFczBdeHYZiYmE579+6Jjx985swZtVrdkLyK+oVgozDQDRRvv3jxYp8+fQMCAho3bpybm+t0On1f1qZNmxoM+p49e77++uutWrWCCjo0TQcHB//nP+uffPIp2FGr4Y2Q6wXCLyxECDkcjqKiooKCgoyMDJPJ5HK5HD789ddfR44cnTNnzhNPPLFixQpYBE2SpNfrbd269dixYyyW++7I+PUPtXNZjxCi6JVxHKcoiqIotVpNURTx3yiVSrVaHRQUzLJcQkLCsmXLCYLge8C33nqrhq40v38brDtzu90QhYJSjTWp2lwbwNJB2M/gwb4rbI6UKASEfHJ9uAqAr+31ekmSVKs18+fPLywshCVjGIa1bdu2efMWLpermscPEqFp2mw2m0xFLpeLIIjw8PCwsDCEkNvtNpmKTKYit9sNw6U6u2ocx0tLS61Wq8PhKC0tva+fxnHcYil1OBxOp8vhcAilIbEIqCYwDCOXy+/evXvq1CnkU1ynVatWbre7qjtIkqTH4zGZijQazTvvvLN27dqDBw+mp/+ZlXUyK+vkn38eP3r06Jo134wbNy4iIsJkKnI4HHVTOxbHcavVGh8fv317yoED+1955WWLxVJDOwQrDoYMGbp//779+1O7dOlis9kE0VA9m0ytWOGr+lrBBEGYTEWRkZHTps1/9dVXQ0JCyh0QHR2NEOrSpfOYMaMtFsvPP/+8YsXKkyczaztQSRCEzWbt1avn9u0p8MmTTz5569btzMzMew4q4btdu3bbvHkTfLJ9e8oTTzyZn58PAapaanOl1CcLhMqmJ33vEcuylfZf4BmYzabRo8f8/vvvU6dODQkJgXiSx+OBcAAsCYVPaJrWarVjx4797bff5sz5xOv1wAqv2rsQj8cbGdkMIQQNIAjis88+gy3D7vl1hmHmzv0nfJemaaPR2KhRY6/XW/duXH0SEBQoDQoK6tChIypzihmGuXLlilwurziXWVxsnjPnk2++WRMSEsLvgyyTyWDNA7hQJEnCJyRJwnbJAQGKTz6Zs2PHDqVS6fXWloYYhlGr1bt37yopKeF/PS6ue79+/auPjhIEUVJSEh8/uF+/vlAshiRJ2GBVkGKJYhEQX12g0g+hVAVCyGq1zJgxIyTkMTDyHMddvnw5Ozu7XJ1AgiCKi4v/9a/Fn3wyh6Zp2HAJxizp6elJSUmDBsV37x7XvXv3IUOGzpz5P6mpqXwtB47jvF5vnz59fvhhg9dL11KPAPMheXn5ixd/gXxC8FOnTsHx6qwIVLmbPfsfvh9+9tnnDodDkKC8KAQE7nDFURi8TwzDOJ1Os9lss9lmz5794YcfQPgRSr4vXvyFzWb1vXegnkmTEt5/fzpUfec4DsfxK1euvPDCkN69+8yfP3/fvn0ZGRmZmSd37tz56aeLBg4c1LNnr8OHD8NpKYryer39+vVbsGB+SUkxQdSKp8iyrFarXbJkyY0bN2A0zjBM//794+MHl5aWVKoGkiRLS0tee+212NhYMKg4jp89e3bz5s06nU6QcLwoBCSTyeRyOdwOX+AmKpXKFi1ajBo16tix3/75z3+COQFlZGZmbtiwQafT84vGMQxzuVyRkZELFy7kdUYQxLFjx/r06btjx3a5XG40Bul0OrVarVKp9Hq90RhkMBgyMzP79u23bNky6BZh2D99+vT+/Qc8QKCyJnAcR1GU1WpdvfprsHxgcWfPnk0QZKWdEU3TGo02MXEWHAz//+yzz2HK9qG3sCYIPAqDy27Tps3p06cZhq7oA0K+xGOPPQZdGFgdUE9paemECRNRmWfNn9DhsCckvKvRaGCKA8Ows2fPDhky1G63BQUFe73eSp8NZIRNnjwlLCzshRdegB/CMGzSpElpaWm1dPngua9atWrixAkREREwRdilS+dJkxK++OKLcrU4SJI0mUzDhw+PiooC80MQxOnTZ7Zu3arT6YSquyCKYTyO47DzQzXALeM930uXLo8ePfrUqVPlTLfX69Xp9C+++CJ0W/BhYmKSyWQKCgr2ej3VnB/HcYVCMW3a9N69e8NGAgihPn16h4aGFhUVUVStlLMkSbKkpOSDDz6EMTm8DElJSZs3bykuLob+F44Etc2a9TF8Av+fN2+e0+mQywXbSFUUXVhVMWgYZvObSIB6zGbzwoUL4+LiTpw4UU49kHPToUOHyMhI/pOLFy+lpaXp9YZq1AOwLKtUKm/evLFr1y6+WqNGo4mN7eJ01laol2EYvV6/devWvXv3wuQMy7KBgYEjRozw9e3A4r788svt27cHC0oQxOHDh1NSUnQ6IbfhFYWAqpnN4avjQp9y9Ohvbdu2TUxM8ng8Go2mYqE4hmGCgoJg9xq40UePHnU47ARR0yvlOO748ePwb9BuWFhY9Xs0+Qk4Q/PmzaNpGi6W47ipU6eEhDTxeDzwuwzDBAQEJCQkcGVbPHMcN3fuPISQsDPCAgsInvH169e7dImNje3q+98TTzzZpk2bJUuW8NnpLMt27NghKipKLpfJZLKqXrty3oDVar3frsfXIcUw7PHHO933hd0PYOeOHTu2adMm3giFhIRMmTLZarVApKekpGT48OFdunSGO4bj+Pbt2w8eTBNq8MUjsA/EpzyfPHlSoVCUe9Icx3300cyuXbvGxcWBhnQ63cqVK556qju8rJUqo5ypeIDYWjkJXrt29X7PcL+wLKtQBCxYsGDo0KGwcoNl2YSEhG+++TYvL08mkxkMevB++KtevnyFgNuE8YiiCyNJEooml0Oj0ZAkMW7ceKvVisp6qHbt2i9atKiqSAnyCcqBkpo1i7zfDZEiIv7Lo8/PfzjbKlbTCbIsq1Kpzp07t2bNN2CEOI7TarUffTTD6XRardaxY8e2aNGCdwd379594MABrVZg84NEIiA+Z6McNE0rleoLF85/8sk/ITxDEARN0+++++5LLw0zm83lplFhzH/x4kWr1cpX5BwwYEBEREQ10/XlziCTyQcMGIDKKjVzHHf+/AWZrPxUyQNQ/VIkhmFUKvXixYvNZjPv9o0cObJTp04YhiZMmMB7PzRNz5v3vyJJwhSFgKqBpr2BgcYlS5bs3LkTJozgxi1e/K/g4CAocMkfzHGcQqG4cePGH3/8AaJkGEar1U6ZMtlut1HUPariyWSy4mLzmDFj2rVrx0+VnD59+vTp00qlspqnVUP/WqPRVDNbDo2/efPGv//9b94IyeXyyZPfGzlyFG9+cBzfuHHjH3/8rtVqxVAqSewCQgjBfZw+/f3S0lL+1YyIiFi7dm2lC1s5jvv66zVwJNit996b/PLLrxQU3IV0x4pfgZTIwsKC2Niun366CILd4HVt2bLV4bCX8zbKiQAiltVcAiisZcuWgYGB4L1VehjDMBqNdvnyFTk5OWBBOY576623li79CqRDEITb7V60aJFCESAG9aB6ISAIz1y9enXq1GnwXKEji4+PnzHjw+Li/+rIYOeNbdu2HTx4EA7DcZwg8LVrv33vvfeKigotFgv/MGCAgxCy2+1FRYX9+/ffuXMn7FwGM2KXLl1avXq1RqP1dTU4jivXdQYGBvKDo3JK8pUaTdOlpX//eqWCgxnWwsKC5ORF/EwFSZIBAQF8IGPHjh3nzv0l7B5hvtQDASGEIOXlu+/WrV+/HjoyMC2JiYkdOz5us1nLhXnkcvk774zOzc2FtX8IIbVa/dVXX23durVXr14URdlsNrPZVFxcbDIVsSzbrVu3devWpaamNm7cCPo+DMNsNtvo0WPMZrNvDBpiNnfu3IHkG7BMw4YN69u3n9PptNlsTqfTd8kYGDzITQsODh4x4nWWZR0OR1UJhDRN6/WGNWvWHDlyBK4RleX7wjTfggULZTKZSNSD6n5tPPiAGo3m9OlTwcHBMKuVlZUVF9ej+q0bYQhGUdSJEyeaNYuEe0oQRHp6+jPP9K6YzmGz2aKjW6WkpDRr1szr9fIPEiF069atq1evFheXkCTBMEx0dDS/yp0rS5NFCL3yyqubN2+C6bNy7dfpdOfP/6VWa0AqYC0uX7585crVWbNmXb16RaEIwDDMYin99ddf+/XrBxO6IKyrV6/m5uYlJyenpR1QqcqXZEBli+p79Hg6Le0APyEDN2rVqlUTJ04UVb16YQSk1Wqzsk4GBweDLTlz5kz37nH3TMckSbK4uPj555/ftu0XuKHw/5EjR23YsKFc0QKI/YeHh2/b9gtsGwB7LkFWULkzw5wJnw6QnZ09YcKEffv2abX6isuWCYIoLS1Zu3bdW2+96fF4wDfnrc6+ffvi4wdrtVqEUHFx8ciRI9etWwsb9oDO4NeLioo6dnzcarX6znb5/oTFUrp9+45Bgwby4waO4x5/vNO1a9cCAsTiACFBujAMw7xeL0VRfL/ucDi9Xs89xzI0TRsMhpSUlLVr10FHBrc+MjKSZZlyXwc7kZub269f/yVLllgsFpIkKYqCVBCPx+MuAzojiqJgScZPP23s16//7t27dbpK1IP+9slU06dPP3nyJGz/Bj8NVsFgMEC/Bt7Yxo0bd+7cKZPJ+PU3oPLql39gGEbTTEFBASqLceA4/tVXX124cF6pFIv3AwhQ3gXHcZvNNn78+OTkhSqVqrCwcOzYcXv27Kk4t1UR0BzHcT/++MPgwYMRQkeOHHnttddtNlulrzKO416v12aztmrV6u23346Pj4+KioJ9LXxhWfbKlSt79uzZsmXrsWPH5HJ59RtTQHJtQEDA9OnT33hjRHh4OCpLjxw3btyJExmQXQrdLsexH3744VtvjYyICIf8pKKion/8Y/Y333xT6UQEhmFutzsiIiIj4wSEDzAMy8vL69Kli93uqPQyBUSY+kAYhlmt1ujoVkFBQTdv3srPz69YoKma70Jn1K1bV4Sw9PR0hFA1uRbgyTocDqfToVZrwsPD2rVr16hR49atWyOErl+/lp+ff/XqtevXr5vNJoqSaTQargbVqMGSWa2Wxo0fCw8P4ziEYditW7eKi4t9rwUUb7FYjcbAiIgIsEOFhYU5OTlqtbrSNsOeV99+++0777wDVpYkyblz582ZM7ucQyYGBKtUTxCE0+mkaRpy2u/LLEOXYbPZEEIqlaqqSbFyX4FRvcfjcblcHOf7c7hMJlMo5BRFQQS85s2ADVDdbjdCGEKcXC6nKKpijgCoze12QzspioIaWRXPCaW3OnZ8/Nixo+DLYxhmMpliY7vWXk6SPwg2mQqrBGEC9X47dbiJsB8gW7OKd1zZpm4KhRzCKr5/4nOP7rcZkIoPW6KgKgpuwof8llBVHQZgGMYw9D/+kcSnG+A4/sUXS27duimqwRdPfdoro8EDa1Xj4uIOHkzjZ74KCws7dOgIWc9iMz+ovgQSHxGgp0tIeBcrWz+JYdjq1V8XFNyt+yWnNUSyQGKBIAiLxdK9e/e0tANY2YK4/Py8zp1j7Xa72AZfPJIFEgsQY0xMTISuiitbsnP37p3qY/TCIlkgUYDjuMvlCgsLPXv2HI5jUIXNbDa3b9/e4RCp9wNIFkgUQMpKbm7esWPHYLk+juMLFyYXFBSI1vsBJAskFmCGR6vVTp06pUmTpgcPHvzxxx8r5omLDUlAIgKC7DabFSGE44RWqxW5epAkILGB1XgTIJEgiqXNEjwPEBAXFsmJlvALSUASfiEJSMIvJAFJ+IUkIAm/kAQk4ReSgCT8QhKQhF9IApLwC0lAEn4hCUjCLyQBSfjF/wGT4+Bntmj1zQAAAABJRU5ErkJggg==">
+<link rel="manifest" href="/manifest.json">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f10;
+    --surface: #151518;
+    --border: #222226;
+    --accent: #7c73ff;
+    --accent-dim: rgba(124,115,255,0.15);
+    --text: #e8e8e8;
+    --text-muted: #555;
+    --text-dim: #888;
+    --faint: #2a2a2e;
+    --r: 14px;
+    --font: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    padding: 12px 16px 10px;
+    flex-shrink: 0;
+  }
+
+  .app-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 3px;
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 4px;
+  }
+
+  .tab {
+    flex: 1;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* WRITE VIEW */
+  #write-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .roll-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 8px;
+    flex-shrink: 0;
+  }
+
+  .roll-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .roll-num {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .roll-meta-right {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .paper-wrap {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    margin: 0 10px;
+    border-left: 2px solid var(--border);
+  }
+
+  textarea {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.9;
+    padding: 10px 14px;
+    caret-color: var(--accent);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  textarea::placeholder {
+    color: var(--faint);
+  }
+
+  /* BOTTOM BAR */
+  .bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px 24px;
+    flex-shrink: 0;
+  }
+
+  .line-count {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .roll-up-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 22px;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .roll-up-btn:active { opacity: 0.85; }
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 20px rgba(123,110,246,0.4);
+    transition: transform 0.1s, box-shadow 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .roll-up-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 10px rgba(123,110,246,0.3);
+  }
+
+  /* HISTORY VIEW */
+  #history-view {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 16px 24px;
+  }
+
+  #history-view.active { display: block; }
+  #write-view.hidden { display: none; }
+
+  .history-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60%;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .history-empty svg { opacity: 0.25; }
+
+  .roll-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+
+  .roll-card:active { background: #1a1a1e; }
+
+  .roll-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .roll-card-id {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .roll-card-date {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .roll-card-body {
+    padding: 10px 14px 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 80px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  }
+
+  .roll-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 5px 14px 10px;
+    gap: 10px;
+  }
+
+  .roll-stat {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+    animation: fadeIn 0.15s ease;
+  }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 480px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 20px;
+    animation: slideUp 0.2s ease;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .modal-title {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+  }
+
+  .modal-body {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  /* ROLL UP CONFIRM */
+  .confirm-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .confirm-overlay.open { display: flex; animation: fadeIn 0.15s ease; }
+
+  .confirm-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    width: 100%;
+    max-width: 320px;
+    animation: popIn 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .confirm-icon {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .confirm-title {
+    font-family: var(--font);
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .confirm-msg {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .btn-cancel {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .btn-confirm {
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+  @keyframes popIn { from { transform: scale(0.85); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 2px; }
+
+  .export-btn {
+    display: block;
+    width: 100%;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .export-btn:active { background: var(--surface); color: var(--text); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--accent);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    z-index: 300;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="app-title">Rolly</div>
+    <div class="tabs">
+      <button class="tab active" id="tab-write" onclick="switchTab('write')">📝 書く</button>
+      <button class="tab" id="tab-history" onclick="switchTab('history')">📋 履歴</button>
+    </div>
+  </header>
+
+  <!-- WRITE VIEW -->
+  <div id="write-view">
+    <div class="roll-meta">
+      <div class="roll-meta-left">
+        <span class="roll-num" id="roll-num">Roll #1</span>
+        <span>·</span>
+        <span id="roll-date">2026/03/15</span>
+      </div>
+      <span class="roll-meta-right" id="char-count">0 文字</span>
+    </div>
+
+    <div class="paper-wrap">
+      <textarea
+        id="editor"
+        placeholder="ここに書き始めてください…"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+      ></textarea>
+    </div>
+
+    <div class="bottom-bar">
+      <span class="line-count" id="line-count">0 行</span>
+      <button class="roll-up-btn" onclick="confirmRollUp()">Roll Up</button>
+    </div>
+  </div>
+
+  <!-- HISTORY VIEW -->
+  <div id="history-view">
+    <div id="history-list"></div>
+    <div id="export-area" style="display:none; padding: 8px 0 16px;">
+      <button class="export-btn" onclick="exportBackup()">⬇ バックアップをダウンロード</button>
+      <button class="export-btn" style="margin-top:8px;" onclick="document.getElementById('import-input').click()">⬆ バックアップから復元</button>
+      <input type="file" id="import-input" accept=".json" style="display:none;" onchange="importBackup(event)">
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: full roll view -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Roll #1</span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- CONFIRM: roll up -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">📜</div>
+    <div class="confirm-title">Roll Up?</div>
+    <div class="confirm-msg">このメモを保存して<br>新しいページに切り替えます</div>
+    <div class="confirm-actions">
+      <button class="btn-cancel" onclick="closeConfirm()">キャンセル</button>
+      <button class="btn-confirm" onclick="doRollUp()">Roll Up ✓</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'rolly_v1';
+
+let state = {
+  currentRoll: { id: 1, text: '', date: today() },
+  history: []
+};
+
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function load() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) state = JSON.parse(saved);
+    // Ensure currentRoll exists
+    if (!state.currentRoll) state.currentRoll = { id: 1, text: '', date: today() };
+    if (!state.history) state.history = [];
+  } catch(e) {}
+}
+
+function save() {
+  state.currentRoll.text = document.getElementById('editor').value;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function render() {
+  const { currentRoll } = state;
+  document.getElementById('roll-num').textContent = `Roll #${currentRoll.id}`;
+  document.getElementById('roll-date').textContent = currentRoll.date;
+  const editor = document.getElementById('editor');
+  editor.value = currentRoll.text;
+  updateStats();
+}
+
+function updateStats() {
+  const text = document.getElementById('editor').value;
+  const lines = text === '' ? 0 : text.split('\n').length;
+  document.getElementById('char-count').textContent = `${text.length} 文字`;
+  document.getElementById('line-count').textContent = `${lines} 行`;
+}
+
+function switchTab(tab) {
+  if (tab === 'write') {
+    document.getElementById('write-view').classList.remove('hidden');
+    document.getElementById('history-view').classList.remove('active');
+    document.getElementById('tab-write').classList.add('active');
+    document.getElementById('tab-history').classList.remove('active');
+  } else {
+    save();
+    document.getElementById('write-view').classList.add('hidden');
+    document.getElementById('history-view').classList.add('active');
+    document.getElementById('tab-write').classList.remove('active');
+    document.getElementById('tab-history').classList.add('active');
+    renderHistory();
+  }
+}
+
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  const exportArea = document.getElementById('export-area');
+  const rolls = [...state.history].reverse();
+
+  if (rolls.length === 0) {
+    exportArea.style.display = 'block';
+    list.innerHTML = `
+      <div class="history-empty">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="4" y="4" width="40" height="40" rx="10" stroke="#555" stroke-width="3"/>
+          <path d="M14 18h20M14 24h14M14 30h10" stroke="#555" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>まだRollがありません</span>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = rolls.map(roll => {
+    const lines = roll.text === '' ? 0 : roll.text.split('\n').length;
+    const preview = roll.text.trim().slice(0, 120) || '（空のRoll）';
+    return `
+      <div class="roll-card" onclick="openRoll(${roll.id})">
+        <div class="roll-card-header">
+          <span class="roll-card-id">Roll #${roll.id}</span>
+          <span class="roll-card-date">${roll.date}</span>
+        </div>
+        <div class="roll-card-body">${escapeHtml(preview)}</div>
+        <div class="roll-card-footer">
+          <span class="roll-stat">${roll.text.length} 文字</span>
+          <span class="roll-stat">${lines} 行</span>
+        </div>
+      </div>`;
+  }).join('');
+  exportArea.style.display = 'block';
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function openRoll(id) {
+  const roll = state.history.find(r => r.id === id);
+  if (!roll) return;
+  document.getElementById('modal-title').textContent = `Roll #${roll.id} · ${roll.date}`;
+  document.getElementById('modal-body').textContent = roll.text;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+function confirmRollUp() {
+  const text = document.getElementById('editor').value;
+  if (text.trim() === '') {
+    showToast('何か書いてからRoll Upしよう 📝');
+    return;
+  }
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirm-overlay').classList.remove('open');
+}
+
+function doRollUp() {
+  closeConfirm();
+  const text = document.getElementById('editor').value;
+
+  // Save current to history
+  state.history.push({
+    id: state.currentRoll.id,
+    text: text,
+    date: state.currentRoll.date
+  });
+
+  // New roll
+  const newId = state.currentRoll.id + 1;
+  state.currentRoll = { id: newId, text: '', date: today() };
+
+  save();
+  render();
+
+  // Flash animation
+  const editor = document.getElementById('editor');
+  editor.style.transition = 'opacity 0.15s';
+  editor.style.opacity = '0';
+  setTimeout(() => {
+    editor.style.opacity = '1';
+    editor.focus();
+  }, 150);
+
+  showToast(`Roll #${newId - 1} を保存しました 🎉`);
+}
+
+function exportBackup() {
+  const d = new Date();
+  const ts = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `rolly_backup_${ts}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('バックアップを保存しました 💾');
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      // validate
+      if (!parsed.currentRoll || !Array.isArray(parsed.history)) {
+        showToast('ファイルが正しくありません ⚠️');
+        return;
+      }
+      // confirm before overwrite
+      if (!confirm(`${parsed.history.length}件のRollを復元します。現在のデータは上書きされます。よろしいですか？`)) {
+        event.target.value = '';
+        return;
+      }
+      state = parsed;
+      save();
+      render();
+      switchTab('write');
+      showToast('復元しました ✅');
+    } catch {
+      showToast('読み込みに失敗しました ⚠️');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Auto-save on input
+document.getElementById('editor').addEventListener('input', () => {
+  updateStats();
+  save();
+});
+
+// Init
+load();
+render();
+document.getElementById('editor').focus();
+</script>
+</body>
+</html>
